@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "name": "Error Boundary Implementation",
+  "description": "Wrap simulation and results pages in React error boundaries with user-friendly fallback UI and restart option. Log errors to console/analytics, preserve profile data for retry, and distinguish network vs calculation errors.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/simulation*.{js",
+      "jsx",
+      "ts",
+      "tsx}",
+      "**/results*.{js",
+      "jsx",
+      "ts",
+      "tsx}",
+      "**/Simulation*.{js",
+      "jsx",
+      "ts",
+      "tsx}",
+      "**/Results*.{js",
+      "jsx",
+      "ts",
+      "tsx}"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A simulation or results page component has been modified. Please review the file and ensure it is properly wrapped in a React Error Boundary component. The error boundary should:\n\n1. Catch errors in the component tree\n2. Display a user-friendly fallback UI when errors occur\n3. Include a \"restart\" or \"try again\" option\n4. Log errors to console and analytics\n5. Preserve profile data so users can retry\n6. Distinguish between network errors and calculation errors with appropriate messaging\n\nIf the error boundary is missing or incomplete, implement or update it following React Error Boundary best practices."
+  }
+}

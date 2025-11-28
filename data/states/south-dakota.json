@@ -1,0 +1,53 @@
+{
+  "state": "south-dakota",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 60,
+    "latePenalty": 10,
+    "inspectionRequired": false
+  },
+  "driversLicense": {
+    "renewalYears": 5,
+    "fee": 20,
+    "realIdFee": 20
+  },
+  "stateTax": {
+    "hasStateTax": false,
+    "complexity": "none",
+    "averageTimeHours": 0
+  },
+  "propertyTax": {
+    "paymentFrequency": "biannual",
+    "averageRate": 0.0128
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 10,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 25,
+    "residentFishingLicense": 28,
+    "comboLicense": 45,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 25,
+    "renewalFrequency": "triennial",
+    "titlingRequired": true,
+    "titlingFee": 10
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": true,
+    "backgroundCheckRequired": false
+  },
+  "businessLicense": {
+    "stateRequired": false,
+    "localMayRequire": true,
+    "annualReportFee": 50
+  }
+}

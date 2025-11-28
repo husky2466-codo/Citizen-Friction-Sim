@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "name": "SEO and Social Sharing Configuration",
+  "description": "Implement next-seo with dynamic Open Graph tags that update based on simulation results for viral sharing. Generate OG images dynamically, include user-specific stats in meta descriptions, and configure Twitter card format.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "pages/**/*.tsx",
+      "pages/**/*.jsx",
+      "components/**/*.tsx",
+      "components/**/*.jsx",
+      "lib/seo.ts",
+      "lib/seo.js",
+      "next-seo.config.js",
+      "next-seo.config.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited file and implement next-seo configuration with the following requirements:\n1. Set up dynamic Open Graph tags that update based on simulation results\n2. Generate OG images dynamically for social sharing\n3. Include user-specific stats in meta descriptions\n4. Configure Twitter card format (summary_large_image)\n5. Ensure meta tags are optimized for viral sharing\n6. Add proper fallbacks for default SEO values\n7. Integrate with Next.js pages using NextSeo component\n\nProvide implementation code for next-seo configuration, dynamic OG image generation, and integration examples."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Seeded Random Number Generation",
+  "description": "Implement deterministic randomness using seedrandom so identical profiles produce identical simulations for shareability. Generate seed from profile hash if not provided, store seed in URL, and document that changing any input changes the simulation.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Implement seeded random number generation using the seedrandom library in TypeScript. Key requirements:\n1. Install and configure seedrandom for deterministic randomness\n2. Generate a seed from profile hash if not explicitly provided\n3. Store the seed in the URL parameters for shareability\n4. Ensure identical profiles with the same seed produce identical simulation results\n5. Document clearly that changing any input parameter will change the simulation output\n6. Replace all Math.random() calls with the seeded random generator\n7. Add TypeScript types for the seedrandom implementation\n\nMake sure the implementation allows users to share URLs that reproduce exact simulation results."
+  }
+}

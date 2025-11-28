@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Life Event Generator",
+  "description": "Generate realistic life events (moves, marriages, divorces, children, job changes, retirement) based on age-appropriate probabilities using TypeScript and seedrandom. Maintains profile state mutations across simulation years while respecting logical constraints.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.ts",
+      "*.tsx",
+      "package.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited TypeScript files and help implement or improve the life event generation system. Ensure:\n1. Life events (moves, marriages, divorces, children, job changes, retirement) are generated with age-appropriate probabilities\n2. Profile state is properly mutated and maintained across simulation years\n3. Logical constraints are respected (e.g., can't divorce if single, can't have children past certain age, retirement age makes sense)\n4. Probability sources are documented with comments\n5. seedrandom is used for deterministic random generation\n6. Event generation functions are pure and testable\n7. Type safety is maintained throughout\n\nProvide specific code suggestions or improvements for the life event generation logic."
+  }
+}

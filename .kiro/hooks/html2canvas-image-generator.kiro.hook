@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "HTML2Canvas Image Generator",
+  "description": "Capture the summary card as a 1200x630 PNG image for social sharing with proper styling preservation using html2canvas. Uses useForeignObjectRendering: false for compatibility, hides interactive elements during capture, and adds watermark/URL.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Generate code to capture a summary card element as a 1200x630 PNG image using html2canvas. Requirements: 1) Use html2canvas with useForeignObjectRendering: false for maximum compatibility, 2) Hide all interactive elements (buttons, inputs, etc.) during capture, 3) Add a watermark or URL to the generated image, 4) Ensure proper styling preservation, 5) Export as PNG optimized for social media sharing (1200x630 dimensions). Provide complete implementation code."
+  }
+}

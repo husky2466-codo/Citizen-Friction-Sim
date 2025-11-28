@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "name": "Error Event Popup System",
+  "description": "Monitors changes to error popup component files to ensure proper implementation of legacy (red pulse) and modern (green prevented) error displays with auto-dismiss, queueing, positioning, and overlap prevention using Framer Motion and React portals",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/ErrorPopup*.tsx",
+      "**/ErrorPopup*.jsx",
+      "**/error-popup*.tsx",
+      "**/error-popup*.jsx",
+      "**/ErrorEvent*.tsx",
+      "**/ErrorEvent*.jsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the error popup implementation changes and verify:\n1. Both legacy (red pulse + details) and modern (green + \"prevented\" message) error styles are properly implemented\n2. Auto-dismiss functionality works after 2 seconds or on click\n3. Error queueing system handles multiple errors occurring in the same year\n4. Positioning logic places popups near the relevant column\n5. Overlap prevention ensures popups don't stack on top of each other\n6. Framer Motion animations are smooth and performant\n7. React portals are used correctly for proper DOM rendering\n\nProvide specific feedback on any issues found and suggest improvements for the error popup system."
+  }
+}

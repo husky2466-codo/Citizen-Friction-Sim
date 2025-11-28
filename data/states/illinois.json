@@ -1,0 +1,56 @@
+{
+  "state": "illinois",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 151,
+    "latePenalty": 20,
+    "inspectionRequired": false,
+    "smogRequired": true,
+    "smogFee": 20
+  },
+  "driversLicense": {
+    "renewalYears": 4,
+    "fee": 30,
+    "realIdFee": 30
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "low",
+    "averageTimeHours": 2,
+    "flatRate": 0.0495
+  },
+  "propertyTax": {
+    "paymentFrequency": "biannual",
+    "averageRate": 0.0227
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 20,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 13,
+    "residentFishingLicense": 15,
+    "comboLicense": 27,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 35,
+    "renewalFrequency": "triennial",
+    "titlingRequired": true,
+    "titlingFee": 15
+  },
+  "firearms": {
+    "permitRequired": true,
+    "permitFee": 10,
+    "constitutionalCarry": false,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": true,
+    "localMayRequire": true,
+    "annualReportFee": 75
+  }
+}

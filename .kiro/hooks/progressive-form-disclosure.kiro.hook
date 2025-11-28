@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "name": "Progressive Form Disclosure",
+  "description": "Implements collapsible sections in forms showing required fields first (age, state, housing) with optional fields (profession) in an expandable \"Advanced\" section. Uses React Hook Form for form management, Framer Motion's AnimatePresence for smooth expand/collapse animations, and Radix UI for accessible components. Maintains form state when sections are collapsed and displays field count badges on collapsed sections.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*form*.{tsx",
+      "jsx",
+      "ts",
+      "js}",
+      "**/*Form*.{tsx",
+      "jsx",
+      "ts",
+      "js}",
+      "**/components/**/*.{tsx",
+      "jsx}"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review this form component and implement progressive disclosure with collapsible sections. Structure it so that:\n1. Required fields (age, state, housing) are always visible at the top\n2. Optional fields (profession) are placed in an expandable \"Advanced\" section\n3. Use React Hook Form for form state management\n4. Use Framer Motion's AnimatePresence for smooth expand/collapse transitions\n5. Use Radix UI components (like Collapsible) for accessible interactions\n6. Ensure form state is maintained when sections are collapsed\n7. Add a badge showing the count of fields in collapsed sections\n8. Apply appropriate ARIA labels for accessibility\n\nProvide the refactored code with proper TypeScript types if applicable."
+  }
+}

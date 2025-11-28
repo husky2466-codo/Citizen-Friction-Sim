@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Summary Statistics Card",
+  "description": "Display final comparison table with legacy totals, modern totals, and savings columns. Highlight the most impactful savings using Tailwind CSS and shadcn/ui components. Uses tabular layout with monospace numbers, bolds the largest savings, and includes error story callout.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Create a summary statistics card component that displays a comparison table with the following requirements:\n- Use Tailwind CSS and shadcn/ui for styling\n- Display three columns: Legacy Totals, Modern Totals, and Savings\n- Use tabular layout with monospace font for all numbers\n- Bold the largest savings values to highlight the most impactful improvements\n- Include an error story callout section\n- Ensure the design is clean, readable, and emphasizes the key metrics\n- Make the savings column visually prominent to show the value proposition\n\nGenerate the complete React/TypeScript component code with proper typing and accessibility."
+  }
+}

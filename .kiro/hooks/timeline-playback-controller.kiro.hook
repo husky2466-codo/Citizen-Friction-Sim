@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "name": "Timeline Playback Controller",
+  "description": "Monitors timeline playback controller files for play/pause, speed controls (0.5x, 1x, 2x), and year scrubber implementation using Zustand state and setInterval. Ensures proper interval cleanup on pause/unmount, speed updates without restart, and scrubber-playback synchronization.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/store/**/*.ts",
+      "**/store/**/*.js",
+      "**/hooks/**/*.ts",
+      "**/hooks/**/*.js",
+      "**/components/**/Timeline*.tsx",
+      "**/components/**/Timeline*.jsx",
+      "**/components/**/Playback*.tsx",
+      "**/components/**/Playback*.jsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the timeline playback controller implementation and verify:\n1. Play/pause functionality is properly implemented with Zustand state management\n2. Speed controls (0.5x, 1x, 2x) are working correctly and can update without restarting playback\n3. Year scrubber is synchronized with playback position\n4. setInterval is used for auto-advance functionality\n5. Intervals are properly cleared on pause and component unmount to prevent memory leaks\n6. React hooks (useEffect, useRef) are used correctly for lifecycle management\n\nProvide specific feedback on any issues found and suggest improvements for robustness and performance."
+  }
+}

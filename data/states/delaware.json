@@ -1,0 +1,55 @@
+{
+  "state": "delaware",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 40,
+    "latePenalty": 20,
+    "inspectionRequired": true,
+    "inspectionFee": 35
+  },
+  "driversLicense": {
+    "renewalYears": 8,
+    "fee": 40,
+    "realIdFee": 40
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "medium",
+    "averageTimeHours": 3,
+    "brackets": [0.022, 0.039, 0.048, 0.052, 0.0555, 0.066]
+  },
+  "propertyTax": {
+    "paymentFrequency": "annual",
+    "averageRate": 0.0057
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 12,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 25,
+    "residentFishingLicense": 12,
+    "comboLicense": 35,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 20,
+    "renewalFrequency": "annual",
+    "titlingRequired": true,
+    "titlingFee": 25
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": false,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": true,
+    "localMayRequire": true,
+    "annualReportFee": 300
+  }
+}

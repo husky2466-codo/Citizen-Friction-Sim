@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "name": "URL Parameter Reconstruction Review",
+  "description": "Monitors changes to URL parameter parsing and reconstruction logic on results pages. Reviews URLSearchParams usage, Zustand state updates, parameter validation, error handling for invalid/tampered URLs, loading states during simulation recalculation, and handling of missing optional parameters.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/results/**/*.tsx",
+      "**/results/**/*.ts",
+      "**/pages/results/**/*.tsx",
+      "**/app/results/**/*.tsx",
+      "**/*results*.tsx",
+      "**/*results*.ts",
+      "**/store/**/*.ts",
+      "**/stores/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the URL parameter reconstruction implementation in the edited file(s). Check for: 1) Proper URLSearchParams parsing from the URL, 2) Validation of all parameters before running simulation, 3) Error handling and user-friendly error messages for invalid or tampered URLs, 4) Proper handling of missing optional parameters with sensible defaults, 5) Loading state display during simulation recalculation, 6) Zustand store updates with parsed parameters, 7) Security considerations to prevent injection attacks. Provide specific feedback on any issues or improvements needed."
+  }
+}

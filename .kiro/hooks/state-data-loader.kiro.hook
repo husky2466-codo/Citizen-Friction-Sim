@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "State Data Loader",
+  "description": "Lazy-load state-specific JSON data only when needed, with TypeScript type guards to validate data shape at runtime",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*state*.json",
+      "**/states/**/*.json",
+      "**/data/states/**/*.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A state data JSON file has been modified. Please:\n1. Validate the JSON structure against the StateData TypeScript interface\n2. Implement or update type guards to verify the data shape at runtime\n3. Ensure the data can be lazy-loaded using Next.js dynamic imports\n4. Add error handling for missing or malformed state data\n5. Implement caching strategy for loaded state data to avoid redundant loads\n6. Verify all required StateData properties are present and correctly typed"
+  }
+}

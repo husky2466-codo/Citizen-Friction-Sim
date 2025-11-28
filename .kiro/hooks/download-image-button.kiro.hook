@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Download Image Button",
+  "description": "Trigger PNG download of generated shareable image with descriptive filename including key stats using html2canvas and Blob API. Handles iOS Safari quirks and shows loading state during generation.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.html",
+      "*.js",
+      "*.jsx",
+      "*.ts",
+      "*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file has been edited that may contain download button functionality. Review the changes and ensure:\n1. html2canvas is properly integrated to capture the shareable image element\n2. The Blob API is used correctly to create the PNG file\n3. The download attribute is set with a descriptive filename that includes key stats\n4. iOS Safari compatibility is handled (use workarounds for download attribute limitations)\n5. A loading state is displayed during image generation\n6. Error handling is in place for canvas generation failures\n\nIf the implementation is incomplete or has issues, provide specific code suggestions to improve it."
+  }
+}

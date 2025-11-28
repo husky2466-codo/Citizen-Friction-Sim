@@ -1,0 +1,823 @@
+{
+  "errors": [
+    {
+      "id": "missed_vehicle_reg",
+      "name": "Missed Vehicle Registration",
+      "description": "Failed to renew vehicle registration on time",
+      "displayMessage": "You forgot to renew your vehicle registration. Got pulled over.",
+      "eligibleIf": { "field": "vehicle", "operator": "equals", "value": true },
+      "baseProbability": 0.03,
+      "probabilityModifiers": [
+        { "condition": { "field": "children", "operator": "greaterThan", "value": 0 }, "modifier": 0.02 },
+        { "condition": { "field": "employment", "operator": "equals", "value": "self-employed" }, "modifier": 0.01 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 150,
+        "ongoingPenaltyPerMonth": 25,
+        "monthsOfPenalty": 2,
+        "timeToResolveHours": 4,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-renewed 30 days before expiration"
+    },
+    {
+      "id": "late_tax_filing",
+      "name": "Late Tax Filing",
+      "description": "Filed taxes after the deadline",
+      "displayMessage": "You filed your taxes 3 weeks late.",
+      "eligibleIf": "always",
+      "baseProbability": 0.05,
+      "probabilityModifiers": [
+        { "condition": { "field": "employment", "operator": "equals", "value": "self-employed" }, "modifier": 0.05 },
+        { "condition": { "field": "children", "operator": "greaterThan", "value": 2 }, "modifier": 0.03 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 50,
+        "monthsOfPenalty": 1,
+        "timeToResolveHours": 2,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-filed with pre-populated data"
+    },
+    {
+      "id": "missed_child_support",
+      "name": "Missed Child Support Payment",
+      "description": "Child support payment failed or was missed",
+      "displayMessage": "Your child support payment bounced due to insufficient funds notification delay.",
+      "eligibleIf": {
+        "operator": "and",
+        "rules": [
+          { "field": "maritalStatus", "operator": "equals", "value": "divorced" },
+          { "field": "children", "operator": "greaterThan", "value": 0 }
+        ]
+      },
+      "baseProbability": 0.05,
+      "probabilityModifiers": [
+        { "condition": { "field": "employment", "operator": "equals", "value": "self-employed" }, "modifier": 0.05 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 100,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 6,
+        "physicalVisitsRequired": 1,
+        "creditImpact": true,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-deducted with 48-hour low balance warning"
+    },
+    {
+      "id": "forgot_address_update",
+      "name": "Forgot to Update Address",
+      "description": "Failed to update address after moving",
+      "displayMessage": "You moved but forgot to update your address. Missed important government mail.",
+      "eligibleIf": "always",
+      "baseProbability": 0.10,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 8,
+        "physicalVisitsRequired": 2,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": ["missed_vehicle_reg", "missed_jury_duty"]
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Single address update propagated to all systems"
+    },
+    {
+      "id": "missed_jury_duty",
+      "name": "Missed Jury Duty Summons",
+      "description": "Failed to respond to jury duty summons",
+      "displayMessage": "You never received your jury duty summons (wrong address). Bench warrant issued.",
+      "eligibleIf": "always",
+      "baseProbability": 0.005,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 250,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 8,
+        "physicalVisitsRequired": 2,
+        "creditImpact": false,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Digital notification with read receipt confirmation"
+    },
+    {
+      "id": "expired_drivers_license",
+      "name": "Drove with Expired License",
+      "description": "Driver's license expired without renewal",
+      "displayMessage": "Your driver's license expired last month. You didn't realize until a traffic stop.",
+      "eligibleIf": { "field": "vehicle", "operator": "equals", "value": true },
+      "baseProbability": 0.03,
+      "probabilityModifiers": [
+        { "condition": { "field": "age", "operator": "greaterThan", "value": 60 }, "modifier": 0.05 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 200,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 4,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-renewed with new card mailed before expiration"
+    },
+    {
+      "id": "missed_property_tax",
+      "name": "Late Property Tax Payment",
+      "description": "Property tax deadline missed",
+      "displayMessage": "You missed the property tax deadline while on vacation.",
+      "eligibleIf": { "field": "housing", "operator": "equals", "value": "own" },
+      "baseProbability": 0.02,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 100,
+        "monthsOfPenalty": 2,
+        "timeToResolveHours": 2,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-paid from escrow or 30/60/90 day reminders"
+    },
+    {
+      "id": "lapsed_prof_license",
+      "name": "Professional License Lapsed",
+      "description": "Professional license expired without renewal",
+      "displayMessage": "Your professional license lapsed. You can't legally work until reinstated.",
+      "eligibleIf": { "field": "licensedProfession", "operator": "exists" },
+      "baseProbability": 0.03,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 300,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 10,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-renewed with digital CE tracking"
+    },
+    {
+      "id": "voter_reg_purged",
+      "name": "Voter Registration Purged",
+      "description": "Voter registration removed from system",
+      "displayMessage": "You showed up to vote but your registration was purged. Had to cast provisional ballot.",
+      "eligibleIf": "always",
+      "baseProbability": 0.01,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 3,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Automatic registration maintained with address updates"
+    },
+    {
+      "id": "expired_passport",
+      "name": "Passport Expired Before Trip",
+      "description": "Passport expired before planned international travel",
+      "displayMessage": "Your passport expired. Discovered 2 weeks before international trip.",
+      "eligibleIf": "always",
+      "baseProbability": 0.005,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 200,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 6,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Renewal reminder 6 months before expiration, auto-renewal option"
+    },
+    {
+      "id": "mail_theft_lost_notice",
+      "name": "Lost or Stolen Government Mail",
+      "description": "Important government notice never received due to mail theft or loss",
+      "displayMessage": "A critical government notice was stolen from your mailbox or lost in transit. You missed the deadline.",
+      "eligibleIf": "always",
+      "baseProbability": 0.04,
+      "probabilityModifiers": [
+        { "condition": { "field": "housing", "operator": "equals", "value": "rent" }, "modifier": 0.03 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 75,
+        "ongoingPenaltyPerMonth": 25,
+        "monthsOfPenalty": 2,
+        "timeToResolveHours": 5,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": ["missed_vehicle_reg", "late_tax_filing"]
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "All notices sent digitally with delivery confirmation and multiple reminder channels"
+    },
+    {
+      "id": "hospitalization_missed_deadline",
+      "name": "Hospitalization During Deadline",
+      "description": "Medical emergency prevented completing government obligation",
+      "displayMessage": "You were hospitalized during a critical deadline and couldn't file required paperwork.",
+      "eligibleIf": "always",
+      "baseProbability": 0.02,
+      "probabilityModifiers": [
+        { "condition": { "field": "age", "operator": "greaterThan", "value": 55 }, "modifier": 0.03 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 100,
+        "monthsOfPenalty": 1,
+        "timeToResolveHours": 8,
+        "physicalVisitsRequired": 2,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": ["late_tax_filing"]
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Automatic deadline extensions triggered by healthcare system integration"
+    },
+    {
+      "id": "caregiver_overwhelm",
+      "name": "Caregiver Cognitive Overload",
+      "description": "Caring for sick family member consumed all bandwidth",
+      "displayMessage": "While caring for your sick parent, you completely forgot to renew your license.",
+      "eligibleIf": "always",
+      "baseProbability": 0.03,
+      "probabilityModifiers": [
+        { "condition": { "field": "children", "operator": "greaterThan", "value": 0 }, "modifier": 0.02 },
+        { "condition": { "field": "maritalStatus", "operator": "equals", "value": "single" }, "modifier": 0.03 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 150,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 4,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": ["expired_drivers_license", "lapsed_prof_license"]
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Proactive reminders with one-click renewal and automatic extensions for registered caregivers"
+    },
+    {
+      "id": "job_loss_overwhelm",
+      "name": "Job Loss Administrative Paralysis",
+      "description": "Unemployment paperwork consumed all administrative capacity",
+      "displayMessage": "Managing unemployment benefits took all your energy. Other obligations slipped through the cracks.",
+      "eligibleIf": "always",
+      "baseProbability": 0.03,
+      "probabilityModifiers": [
+        { "condition": { "field": "children", "operator": "greaterThan", "value": 1 }, "modifier": 0.04 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 75,
+        "monthsOfPenalty": 2,
+        "timeToResolveHours": 6,
+        "physicalVisitsRequired": 1,
+        "creditImpact": true,
+        "legalRisk": false,
+        "cascadeEventIds": ["late_tax_filing", "missed_property_tax"]
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Unified benefits portal automatically pauses or extends other obligations during hardship"
+    },
+    {
+      "id": "no_time_multiple_jobs",
+      "name": "No Time - Working Multiple Jobs",
+      "description": "Working multiple jobs with no time during business hours",
+      "displayMessage": "The DMV is only open when you're working. After 3 failed attempts to take time off, your registration lapsed.",
+      "eligibleIf": "always",
+      "baseProbability": 0.04,
+      "probabilityModifiers": [
+        { "condition": { "field": "housing", "operator": "equals", "value": "rent" }, "modifier": 0.02 },
+        { "condition": { "field": "children", "operator": "greaterThan", "value": 0 }, "modifier": 0.03 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 100,
+        "ongoingPenaltyPerMonth": 30,
+        "monthsOfPenalty": 2,
+        "timeToResolveHours": 6,
+        "physicalVisitsRequired": 2,
+        "creditImpact": false,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "24/7 digital services with zero in-person requirements"
+    },
+    {
+      "id": "digital_divide",
+      "name": "No Internet Access",
+      "description": "Unable to complete online-only government services",
+      "displayMessage": "The new online-only system required reliable internet you don't have. Missed the filing window.",
+      "eligibleIf": "always",
+      "baseProbability": 0.02,
+      "probabilityModifiers": [
+        { "condition": { "field": "age", "operator": "greaterThan", "value": 65 }, "modifier": 0.04 },
+        { "condition": { "field": "housing", "operator": "equals", "value": "rent" }, "modifier": 0.02 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 50,
+        "ongoingPenaltyPerMonth": 25,
+        "monthsOfPenalty": 1,
+        "timeToResolveHours": 4,
+        "physicalVisitsRequired": 2,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Multi-channel access: phone, mail, in-person, and digital - all equally supported"
+    },
+    {
+      "id": "language_barrier",
+      "name": "Language Barrier Confusion",
+      "description": "Misunderstood complex forms due to language difficulties",
+      "displayMessage": "The form instructions were confusing. You filed incorrectly and now owe penalties.",
+      "eligibleIf": "always",
+      "baseProbability": 0.02,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 50,
+        "monthsOfPenalty": 2,
+        "timeToResolveHours": 5,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Real-time translation, plain language forms, and AI-assisted completion"
+    },
+    {
+      "id": "family_death_grief",
+      "name": "Bereavement Disruption",
+      "description": "Family death disrupted normal routines and obligations",
+      "displayMessage": "After your mother's death, you were consumed with grief and estate matters. You missed several deadlines.",
+      "eligibleIf": "always",
+      "baseProbability": 0.02,
+      "probabilityModifiers": [
+        { "condition": { "field": "maritalStatus", "operator": "equals", "value": "single" }, "modifier": 0.02 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 75,
+        "monthsOfPenalty": 3,
+        "timeToResolveHours": 10,
+        "physicalVisitsRequired": 2,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": ["late_tax_filing", "forgot_address_update"]
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Automatic 90-day grace period triggered by death certificate filing, unified estate portal"
+    },
+    {
+      "id": "natural_disaster",
+      "name": "Natural Disaster Displacement",
+      "description": "Displaced by natural disaster, lost documents",
+      "displayMessage": "The hurricane destroyed your home and all your documents. Rebuilding your identity took months.",
+      "eligibleIf": "always",
+      "baseProbability": 0.005,
+      "probabilityModifiers": [
+        { "condition": { "field": "housing", "operator": "equals", "value": "own" }, "modifier": 0.01 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 200,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 20,
+        "physicalVisitsRequired": 5,
+        "creditImpact": true,
+        "legalRisk": false,
+        "cascadeEventIds": ["forgot_address_update", "expired_drivers_license"]
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 1,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Cloud-stored documents, automatic disaster area deadline extensions, one-click identity recovery"
+    },
+    {
+      "id": "identity_theft",
+      "name": "Identity Theft Complications",
+      "description": "Identity theft created months of bureaucratic complications",
+      "displayMessage": "Someone filed taxes using your SSN. Sorting it out took 8 months and multiple agencies.",
+      "eligibleIf": "always",
+      "baseProbability": 0.024,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 40,
+        "physicalVisitsRequired": 4,
+        "creditImpact": true,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 2,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Real-time fraud detection, single-point identity verification, instant freeze/unfreeze"
+    },
+    {
+      "id": "expired_pet_license",
+      "name": "Expired Pet License",
+      "description": "Dog license expired without renewal",
+      "displayMessage": "Animal control cited you for an expired dog license during a routine check.",
+      "eligibleIf": { "field": "pets.dogs", "operator": "greaterThan", "value": 0 },
+      "baseProbability": 0.04,
+      "probabilityModifiers": [
+        { "condition": { "field": "children", "operator": "greaterThan", "value": 1 }, "modifier": 0.02 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 50,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 2,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-renewed with rabies records synced from vet"
+    },
+    {
+      "id": "expired_hunting_license",
+      "name": "Hunting Without Valid License",
+      "description": "Went hunting with an expired license",
+      "displayMessage": "Game warden checked your license on opening day - it had expired last month.",
+      "eligibleIf": { "field": "huntingFishing", "operator": "equals", "value": true },
+      "baseProbability": 0.03,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 150,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 3,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-renewed with digital license on phone app"
+    },
+    {
+      "id": "expired_fishing_license",
+      "name": "Fishing Without Valid License",
+      "description": "Caught fishing with an expired license",
+      "displayMessage": "DNR officer asked for your fishing license - discovered it expired 2 months ago.",
+      "eligibleIf": { "field": "huntingFishing", "operator": "equals", "value": true },
+      "baseProbability": 0.04,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 75,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 2,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-renewed with digital license accessible on phone"
+    },
+    {
+      "id": "expired_boat_registration",
+      "name": "Expired Boat Registration",
+      "description": "Operating boat with expired registration",
+      "displayMessage": "Coast Guard stopped your boat for a safety check - registration sticker was expired.",
+      "eligibleIf": { "field": "boat", "operator": "equals", "value": true },
+      "baseProbability": 0.03,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 100,
+        "ongoingPenaltyPerMonth": 25,
+        "monthsOfPenalty": 1,
+        "timeToResolveHours": 2,
+        "physicalVisitsRequired": 1,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-renewed 30 days before expiration with digital verification"
+    },
+    {
+      "id": "missed_business_filing",
+      "name": "Missed Business Annual Report",
+      "description": "Failed to file required annual business report",
+      "displayMessage": "Your business was flagged for failure to file the annual report. Administrative dissolution warning issued.",
+      "eligibleIf": { "field": "businessOwner", "operator": "equals", "value": true },
+      "baseProbability": 0.05,
+      "probabilityModifiers": [],
+      "legacyConsequences": {
+        "immediateFee": 100,
+        "ongoingPenaltyPerMonth": 50,
+        "monthsOfPenalty": 2,
+        "timeToResolveHours": 4,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": true,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Auto-filed with pre-populated business data"
+    },
+    {
+      "id": "missed_veteran_verification",
+      "name": "Missed VA Benefits Verification",
+      "description": "Failed to complete annual benefits eligibility verification",
+      "displayMessage": "VA benefits temporarily suspended due to missing verification. Had to reapply.",
+      "eligibleIf": { "field": "veteranStatus", "operator": "equals", "value": true },
+      "baseProbability": 0.02,
+      "probabilityModifiers": [
+        { "condition": { "field": "age", "operator": "greaterThan", "value": 65 }, "modifier": 0.02 }
+      ],
+      "legacyConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 8,
+        "physicalVisitsRequired": 2,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernConsequences": {
+        "immediateFee": 0,
+        "ongoingPenaltyPerMonth": 0,
+        "monthsOfPenalty": 0,
+        "timeToResolveHours": 0,
+        "physicalVisitsRequired": 0,
+        "creditImpact": false,
+        "legalRisk": false,
+        "cascadeEventIds": []
+      },
+      "modernPreventionMessage": "Automatic verification through VA integrated systems"
+    }
+  ]
+}

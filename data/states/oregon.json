@@ -1,0 +1,56 @@
+{
+  "state": "oregon",
+  "vehicleRegistration": {
+    "frequency": "biennial",
+    "baseFee": 122,
+    "latePenalty": 25,
+    "inspectionRequired": false,
+    "smogRequired": true,
+    "smogFee": 25
+  },
+  "driversLicense": {
+    "renewalYears": 8,
+    "fee": 60,
+    "realIdFee": 60
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "high",
+    "averageTimeHours": 4,
+    "brackets": [0.0475, 0.0675, 0.0875, 0.099]
+  },
+  "propertyTax": {
+    "paymentFrequency": "annual",
+    "averageRate": 0.0097
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 20,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 35,
+    "residentFishingLicense": 42,
+    "comboLicense": 66,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 15,
+    "renewalFrequency": "biennial",
+    "titlingRequired": true,
+    "titlingFee": 55
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": false,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": true,
+    "localMayRequire": true,
+    "annualReportFee": 100
+  }
+}

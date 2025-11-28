@@ -1,0 +1,53 @@
+{
+  "state": "alaska",
+  "vehicleRegistration": {
+    "frequency": "biennial",
+    "baseFee": 100,
+    "latePenalty": 10,
+    "inspectionRequired": false
+  },
+  "driversLicense": {
+    "renewalYears": 5,
+    "fee": 20,
+    "realIdFee": 20
+  },
+  "stateTax": {
+    "hasStateTax": false,
+    "complexity": "none",
+    "averageTimeHours": 0
+  },
+  "propertyTax": {
+    "paymentFrequency": "annual",
+    "averageRate": 0.0119
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 15,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 45,
+    "residentFishingLicense": 29,
+    "comboLicense": 68,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 24,
+    "renewalFrequency": "triennial",
+    "titlingRequired": false,
+    "titlingFee": 0
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": true,
+    "backgroundCheckRequired": false
+  },
+  "businessLicense": {
+    "stateRequired": true,
+    "localMayRequire": true,
+    "annualReportFee": 100
+  }
+}

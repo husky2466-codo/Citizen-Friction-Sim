@@ -1,0 +1,54 @@
+{
+  "state": "alabama",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 23,
+    "latePenalty": 15,
+    "inspectionRequired": false
+  },
+  "driversLicense": {
+    "renewalYears": 4,
+    "fee": 36,
+    "realIdFee": 36
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "medium",
+    "averageTimeHours": 3,
+    "brackets": [0.02, 0.04, 0.05]
+  },
+  "propertyTax": {
+    "paymentFrequency": "annual",
+    "averageRate": 0.0041
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 10,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 25,
+    "residentFishingLicense": 14,
+    "comboLicense": 32,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 25,
+    "renewalFrequency": "annual",
+    "titlingRequired": true,
+    "titlingFee": 15
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": true,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": true,
+    "localMayRequire": true,
+    "annualReportFee": 100
+  }
+}

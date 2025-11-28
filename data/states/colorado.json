@@ -1,0 +1,56 @@
+{
+  "state": "colorado",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 50,
+    "latePenalty": 25,
+    "inspectionRequired": false,
+    "smogRequired": true,
+    "smogFee": 25
+  },
+  "driversLicense": {
+    "renewalYears": 5,
+    "fee": 30,
+    "realIdFee": 30
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "low",
+    "averageTimeHours": 2,
+    "flatRate": 0.044
+  },
+  "propertyTax": {
+    "paymentFrequency": "biannual",
+    "averageRate": 0.0055
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 15,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 35,
+    "residentFishingLicense": 35,
+    "comboLicense": 56,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 35,
+    "renewalFrequency": "triennial",
+    "titlingRequired": true,
+    "titlingFee": 15
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": false,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": false,
+    "localMayRequire": true,
+    "annualReportFee": 10
+  }
+}

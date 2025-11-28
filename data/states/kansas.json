@@ -1,0 +1,54 @@
+{
+  "state": "kansas",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 40,
+    "latePenalty": 2,
+    "inspectionRequired": false
+  },
+  "driversLicense": {
+    "renewalYears": 6,
+    "fee": 26,
+    "realIdFee": 26
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "medium",
+    "averageTimeHours": 3,
+    "brackets": [0.031, 0.0525, 0.057]
+  },
+  "propertyTax": {
+    "paymentFrequency": "biannual",
+    "averageRate": 0.0141
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 10,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 28,
+    "residentFishingLicense": 28,
+    "comboLicense": 47,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 30,
+    "renewalFrequency": "triennial",
+    "titlingRequired": true,
+    "titlingFee": 10
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": true,
+    "backgroundCheckRequired": false
+  },
+  "businessLicense": {
+    "stateRequired": false,
+    "localMayRequire": true,
+    "annualReportFee": 55
+  }
+}

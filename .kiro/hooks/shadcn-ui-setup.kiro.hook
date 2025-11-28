@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "shadcn/ui Component Setup",
+  "description": "Monitors for package.json or tailwind config changes to trigger shadcn/ui initialization with proper Tailwind configuration, install required primitives (button, input, select, switch, radio-group, card, slider), configure components.json with correct paths, set up cn() utility in lib/utils.ts, and use CSS variables for theming",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Initialize shadcn/ui with proper Tailwind CSS configuration. Install the following required primitives: button, input, select, switch, radio-group, card, and slider. Configure components.json with correct paths for the project structure. Set up the cn() utility function in lib/utils.ts. Use CSS variables for legacy/modern color schemes to ensure consistent theming across all components. Ensure all Radix UI dependencies are properly installed and configured."
+  }
+}

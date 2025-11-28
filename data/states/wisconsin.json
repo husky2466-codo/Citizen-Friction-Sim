@@ -1,0 +1,56 @@
+{
+  "state": "wisconsin",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 85,
+    "latePenalty": 10,
+    "inspectionRequired": false,
+    "smogRequired": true,
+    "smogFee": 15
+  },
+  "driversLicense": {
+    "renewalYears": 8,
+    "fee": 34,
+    "realIdFee": 34
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "medium",
+    "averageTimeHours": 3,
+    "brackets": [0.0354, 0.0465, 0.053, 0.0765]
+  },
+  "propertyTax": {
+    "paymentFrequency": "biannual",
+    "averageRate": 0.0185
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 20,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 24,
+    "residentFishingLicense": 20,
+    "comboLicense": 37,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 25,
+    "renewalFrequency": "triennial",
+    "titlingRequired": true,
+    "titlingFee": 15
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": false,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": false,
+    "localMayRequire": true,
+    "annualReportFee": 25
+  }
+}

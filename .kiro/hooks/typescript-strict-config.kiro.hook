@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "TypeScript Strict Mode Configuration",
+  "description": "Monitors tsconfig.json changes to ensure strict TypeScript settings are enabled including strict: true, noImplicitAny, strictNullChecks, and validates that calculation functions have explicit return types and discriminated unions are used for eligibility rules",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "tsconfig.json",
+      "**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the TypeScript configuration and code changes. Ensure:\n1. tsconfig.json has \"strict\": true enabled\n2. \"noImplicitAny\": true is set\n3. \"strictNullChecks\": true is set\n4. All calculation functions have explicit return types\n5. Discriminated unions are used for eligibility rules in simulation logic\n6. Switch statements on discriminated unions are exhaustive\n7. No implicit any types exist in the codebase\n\nIf any violations are found, provide specific recommendations to fix them and ensure type safety for the simulation logic."
+  }
+}

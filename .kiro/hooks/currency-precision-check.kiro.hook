@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Currency Calculation Precision",
+  "description": "Monitors TypeScript files for fee and penalty calculations to ensure they use consistent rounding practices (integers for cents internally, round to nearest cent at final display only, not intermediate steps). Validates use of Intl.NumberFormat for formatting and checks for documented estimation assumptions.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.ts",
+      "**/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited TypeScript file for currency calculations involving fees and penalties. Verify that:\n1. All monetary values are stored as integers (cents) internally, not floating-point decimals\n2. Rounding only occurs at the final display step, not during intermediate calculations\n3. Currency formatting uses Intl.NumberFormat or equivalent proper formatting\n4. Any estimation assumptions are documented in comments or data files\n5. No precision loss occurs from premature rounding or floating-point arithmetic\n\nIf issues are found, provide specific recommendations to fix the precision problems."
+  }
+}

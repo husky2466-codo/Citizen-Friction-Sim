@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Cascade Event Handler",
+  "description": "Process error cascade chains where one error (e.g., forgot address update) can trigger subsequent errors (missed jury duty) with 50% probability. Prevents infinite loops, tracks cascade depth, and deduplicates same-error multiple triggers in one year.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.ts",
+      "*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited TypeScript file for error cascade chain logic. Ensure:\n1. Cascade chains properly implement 50% probability for triggering subsequent errors\n2. Infinite loop prevention mechanisms are in place (max depth checks, visited tracking)\n3. Cascade depth is tracked and limited (suggest max depth of 3-5)\n4. Deduplication logic prevents the same error from triggering multiple times within a year for the same citizen\n5. Error cascade relationships are clearly defined and documented\n6. State management properly tracks cascade history and prevents cycles\n\nIf issues are found, suggest specific code improvements to handle cascade chains safely and efficiently."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "name": "Year Result Aggregator",
+  "description": "Sum hours, fees, penalties, forms, visits across all obligations and errors for a single year, separating legacy vs modern calculations using reduce patterns. Track both errors occurred and errors prevented counts.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.ts",
+      "*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A TypeScript file has been edited. Review if this file contains year result aggregation logic. If it does, ensure:\n1. Use reduce patterns for clarity when summing hours, fees, penalties, forms, and visits\n2. Separate legacy vs modern calculation results clearly\n3. Separate error costs into penalties (not fees)\n4. Track both \"errors occurred\" and \"errors prevented\" counts as distinct metrics\n5. Aggregate across all obligations for the year\nIf the file needs these patterns implemented or improved, suggest the appropriate TypeScript code changes."
+  }
+}

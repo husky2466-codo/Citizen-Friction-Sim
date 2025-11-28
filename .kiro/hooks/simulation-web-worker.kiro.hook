@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "Simulation Web Worker",
+  "description": "Move calculation-heavy simulation to a Web Worker to prevent UI blocking during long lifetime simulations. Handles serialization of profile and results, progress indicators, and worker error handling.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.ts",
+      "*.tsx",
+      "*.js",
+      "*.jsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited file for calculation-heavy simulation logic. If you find computationally intensive operations (especially loops, recursive calculations, or long-running simulations), refactor them to use Web Workers. Ensure you:\n1. Create a separate Web Worker file for the simulation logic\n2. Implement proper serialization for profile data and simulation results\n3. Add progress reporting from the worker to the main thread\n4. Implement error handling with try-catch blocks and worker error event listeners\n5. Show a progress indicator in the UI while the worker is running\n6. Use TypeScript types for message passing between worker and main thread\n7. Properly terminate workers when done to prevent memory leaks"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "Personalized Results Message",
+  "description": "Generate dynamic message based on simulation results: \"You made X human mistakes. The legacy system cost you $Y. A modern system would have prevented all of them.\" Handles zero-error case gracefully, varies wording for impact, uses template system for localization readiness.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.tsx",
+      "*.ts",
+      "*.jsx",
+      "*.js"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the simulation results in the edited file. Generate a personalized results message component in TypeScript/React that:\n1. Takes simulation data (error count, cost) as props\n2. Dynamically generates messages like \"You made X human mistakes. The legacy system cost you $Y. A modern system would have prevented all of them.\"\n3. Handles the zero-error case gracefully with alternative messaging\n4. Varies wording for impact (e.g., different messages for 1 error vs many)\n5. Uses a template system ready for localization (i18n-ready structure)\n6. Includes TypeScript types for props\n7. Follows React best practices\n\nCreate or update the results message component with proper error handling and engaging copy."
+  }
+}

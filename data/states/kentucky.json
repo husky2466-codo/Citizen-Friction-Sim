@@ -1,0 +1,54 @@
+{
+  "state": "kentucky",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 21,
+    "latePenalty": 15,
+    "inspectionRequired": false
+  },
+  "driversLicense": {
+    "renewalYears": 4,
+    "fee": 25,
+    "realIdFee": 25
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "low",
+    "averageTimeHours": 2,
+    "flatRate": 0.05
+  },
+  "propertyTax": {
+    "paymentFrequency": "annual",
+    "averageRate": 0.0086
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 10,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 27,
+    "residentFishingLicense": 23,
+    "comboLicense": 38,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 25,
+    "renewalFrequency": "annual",
+    "titlingRequired": true,
+    "titlingFee": 9
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": true,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": false,
+    "localMayRequire": true,
+    "annualReportFee": 15
+  }
+}

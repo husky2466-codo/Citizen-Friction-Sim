@@ -1,0 +1,54 @@
+{
+  "state": "new-hampshire",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 40,
+    "latePenalty": 25,
+    "inspectionRequired": true,
+    "inspectionFee": 25
+  },
+  "driversLicense": {
+    "renewalYears": 5,
+    "fee": 50,
+    "realIdFee": 50
+  },
+  "stateTax": {
+    "hasStateTax": false,
+    "complexity": "none",
+    "averageTimeHours": 0
+  },
+  "propertyTax": {
+    "paymentFrequency": "biannual",
+    "averageRate": 0.0218
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 9,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 16,
+    "residentFishingLicense": 25,
+    "comboLicense": 35,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 35,
+    "renewalFrequency": "annual",
+    "titlingRequired": false,
+    "titlingFee": 0
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": true,
+    "backgroundCheckRequired": false
+  },
+  "businessLicense": {
+    "stateRequired": false,
+    "localMayRequire": true,
+    "annualReportFee": 100
+  }
+}

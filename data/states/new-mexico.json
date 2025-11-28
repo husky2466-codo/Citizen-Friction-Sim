@@ -1,0 +1,56 @@
+{
+  "state": "new-mexico",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 30,
+    "latePenalty": 10,
+    "inspectionRequired": false,
+    "smogRequired": true,
+    "smogFee": 20
+  },
+  "driversLicense": {
+    "renewalYears": 8,
+    "fee": 18,
+    "realIdFee": 18
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "medium",
+    "averageTimeHours": 3,
+    "brackets": [0.017, 0.032, 0.047, 0.049, 0.059]
+  },
+  "propertyTax": {
+    "paymentFrequency": "biannual",
+    "averageRate": 0.0080
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 15,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 15,
+    "residentFishingLicense": 25,
+    "comboLicense": 35,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 20,
+    "renewalFrequency": "triennial",
+    "titlingRequired": false,
+    "titlingFee": 0
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": true,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": false,
+    "localMayRequire": true,
+    "annualReportFee": 0
+  }
+}

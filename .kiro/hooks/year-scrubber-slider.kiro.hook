@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "Year Scrubber Slider",
+  "description": "Implement accessible range slider for jumping to specific years with visual year markers and current position indicator using Radix UI Slider and Tailwind CSS",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.tsx",
+      "**/*.ts",
+      "**/*.jsx",
+      "**/*.js"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited file and help implement or improve the year scrubber slider component. Ensure it:\n1. Uses Radix UI Slider for accessibility\n2. Displays visual year markers and current position indicator\n3. Shows age alongside year\n4. Snaps to year boundaries\n5. Updates playback state on drag end (not during drag)\n6. Follows Tailwind CSS styling patterns\nProvide specific code suggestions or improvements based on the file changes."
+  }
+}

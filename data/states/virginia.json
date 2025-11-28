@@ -1,0 +1,55 @@
+{
+  "state": "virginia",
+  "vehicleRegistration": {
+    "frequency": "annual",
+    "baseFee": 40,
+    "latePenalty": 10,
+    "inspectionRequired": true,
+    "inspectionFee": 20
+  },
+  "driversLicense": {
+    "renewalYears": 8,
+    "fee": 32,
+    "realIdFee": 32
+  },
+  "stateTax": {
+    "hasStateTax": true,
+    "complexity": "medium",
+    "averageTimeHours": 3,
+    "brackets": [0.02, 0.03, 0.05, 0.0575]
+  },
+  "propertyTax": {
+    "paymentFrequency": "biannual",
+    "averageRate": 0.0082
+  },
+  "petLicense": {
+    "required": true,
+    "dogLicenseFee": 10,
+    "catLicenseRequired": false,
+    "rabiesRequired": true,
+    "renewalFrequency": "annual"
+  },
+  "huntingFishing": {
+    "residentHuntingLicense": 23,
+    "residentFishingLicense": 23,
+    "comboLicense": 37,
+    "renewalFrequency": "annual"
+  },
+  "boatRegistration": {
+    "baseFee": 16,
+    "renewalFrequency": "triennial",
+    "titlingRequired": true,
+    "titlingFee": 10
+  },
+  "firearms": {
+    "permitRequired": false,
+    "permitFee": 0,
+    "constitutionalCarry": false,
+    "backgroundCheckRequired": true
+  },
+  "businessLicense": {
+    "stateRequired": false,
+    "localMayRequire": true,
+    "annualReportFee": 100
+  }
+}

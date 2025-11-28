@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "Mobile Timeline Adaptation",
+  "description": "Convert side-by-side layout to tabbed or stacked view on mobile with swipe gestures between legacy/modern views using Tailwind CSS and Framer Motion",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.tsx",
+      "**/*.jsx",
+      "**/*.css",
+      "**/tailwind.config.*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited file for timeline or comparison view components. Implement mobile-responsive adaptations by: 1) Converting side-by-side layouts to tabbed or stacked views on mobile using Tailwind CSS container queries or breakpoints, 2) Adding Framer Motion swipe gestures to switch between legacy/modern views, 3) Maintaining shared playback state across view modes, 4) Including a comparison toggle UI element. Ensure the implementation uses responsive design patterns and provides smooth transitions between desktop and mobile layouts."
+  }
+}
